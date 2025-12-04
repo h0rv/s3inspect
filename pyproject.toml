@@ -1,0 +1,10 @@
+[project]
+name = "s3inspect"
+version = "0.1.0"
+description = "Inspect S3 presigned URLs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["rich"]
+
+[project.scripts]
+s3inspect = "main:main"
