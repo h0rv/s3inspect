@@ -26,14 +26,14 @@ def parse_sigv4(params):
             signed_at = datetime.strptime(date_raw, "%Y%m%dT%H%M%SZ").replace(
                 tzinfo=timezone.utc
             )
-        except:
+        except Exception:
             pass
 
     expires_seconds = None
     if exp_raw := get_param(params, "X-Amz-Expires"):
         try:
             expires_seconds = int(exp_raw)
-        except:
+        except Exception:
             pass
 
     return {
@@ -61,7 +61,7 @@ def parse_sigv2(params):
     if exp_raw := get_param(params, "Expires"):
         try:
             expires_at = datetime.fromtimestamp(int(exp_raw), tz=timezone.utc)
-        except:
+        except Exception:
             pass
 
     return {
@@ -275,9 +275,10 @@ def pretty_print(url):
 
 
 def main():
-    url = sys.argv[1] if len(sys.argv) > 1 else input("URL: ").strip()
-    if url:
-        pretty_print(url)
+    if len(sys.argv) < 2:
+        print("Usage: s3inspect <url>")
+        sys.exit(1)
+    pretty_print(sys.argv[1])
 
 
 if __name__ == "__main__":
